@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ministry AI Works — Keep Sunday's Message Alive All Week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0D1B2A;
+  --deep: #0a1520;
+  --gold: #C9963A;
+  --gold-light: #E8B55A;
+  --gold-pale: #F5E6C8;
+  --cream: #FAF6EF;
+  --warm-white: #FEFCF8;
+  --text-dark: #1A1A2E;
+  --text-mid: #3D3D5C;
+  --text-light: #7A7A9A;
+  --border: rgba(201,150,58,0.2);
+  --border-light: rgba(201,150,58,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--warm-white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(13, 27, 42, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,150,58,0.15);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-logo span { color: rgba(255,255,255,0.5); font-weight: 300; }
+
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); text-decoration: none;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+.nav-cta {
+  background: var(--gold); color: var(--navy) !important;
+  padding: 0.6rem 1.5rem; border-radius: 2px;
+  font-weight: 500 !important;
+  transition: background 0.25s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 8rem 4rem 6rem;
+  text-align: center;
+}
+
+.hero-grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.04; pointer-events: none;
+}
+
+.hero-cross {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(ellipse at center, rgba(201,150,58,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-line-h, .hero-line-v {
+  position: absolute; background: rgba(201,150,58,0.08);
+}
+.hero-line-h { top: 50%; left: 0; right: 0; height: 1px; }
+.hero-line-v { left: 50%; top: 0; bottom: 0; width: 1px; }
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900; line-height: 1.05;
+  color: #fff;
+  max-width: 900px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic; color: var(--gold-light);
+  display: block;
+}
+
+.hero-sub {
+  font-size: 1.35rem; font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  max-width: 620px; line-height: 1.65;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+
+.btn-primary {
+  background: var(--gold); color: var(--navy);
+  padding: 1rem 2.5rem; border-radius: 2px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; font-weight: 500;
+  transition: all 0.25s;
+  border: 2px solid var(--gold);
+}
+.btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+
+.btn-secondary {
+  background: transparent; color: rgba(255,255,255,0.7);
+  padding: 1rem 2.5rem; border-radius: 2px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-proof {
+  margin-top: 4rem;
+  display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.9s 1s forwards;
+}
+
+.proof-item {
+  text-align: center;
+  border-left: 1px solid rgba(201,150,58,0.25);
+  padding-left: 1.5rem;
+}
+.proof-item:first-child { border-left: none; padding-left: 0; }
+
+.proof-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700;
+  color: var(--gold-light); display: block;
+}
+.proof-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ─── SECTION SCAFFOLD ─── */
+.section { padding: 7rem 4rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-dark { background: var(--navy); color: #fff; }
+.section-cream { background: var(--cream); }
+.section-white { background: var(--warm-white); }
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem; display: block;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700; line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+
+.section-body {
+  font-size: 1.2rem; font-weight: 300;
+  color: var(--text-mid); max-width: 680px;
+  line-height: 1.75;
+}
+
+.section-dark .section-body { color: rgba(255,255,255,0.6); }
+.section-dark .section-title { color: #fff; }
+
+/* ─── DIVIDER ─── */
+.divider {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-cross {
+  font-size: 1rem; color: var(--gold); opacity: 0.6;
+}
+
+/* ─── PASTOR SECTION ─── */
+.pastor-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+  margin-top: 4rem;
+}
+
+.pastor-img-wrap {
+  position: relative;
+}
+
+.pastor-img-frame {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a2d42 100%);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pastor-img-frame::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at top right, rgba(201,150,58,0.08) 0%, transparent 60%);
+}
+
+.pastor-monogram {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem; font-weight: 900;
+  color: var(--gold); line-height: 1;
+  position: relative;
+}
+
+.pastor-title-block {
+  margin-top: 1.5rem;
+  position: relative;
+}
+
+.pastor-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: #fff;
+}
+
+.pastor-credentials {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.12em;
+  color: var(--gold); margin-top: 0.5rem;
+  text-transform: uppercase;
+}
+
+.pastor-badge-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 1.5rem;
+}
+
+.pastor-badge {
+  background: rgba(201,150,58,0.08);
+  border: 1px solid rgba(201,150,58,0.15);
+  padding: 0.8rem;
+  border-radius: 2px;
+  text-align: left;
+}
+
+.badge-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--gold-light);
+}
+
+.badge-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase; margin-top: 0.2rem;
+}
+
+.pastor-bio { }
+
+.pastor-bio h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700;
+  line-height: 1.2; margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.pastor-bio h3 em { font-style: italic; color: var(--gold-light); }
+
+.pastor-bio p {
+  font-size: 1.1rem; font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.8; margin-bottom: 1.2rem;
+}
+
+/* ─── HOW IT WORKS ─── */
+.process-steps {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; margin-top: 4rem;
+}
+
+.process-step {
+  background: var(--warm-white);
+  padding: 2.5rem;
+  position: relative;
+  border: 1px solid rgba(201,150,58,0.12);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.process-step:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem; font-weight: 900;
+  color: rgba(201,150,58,0.12);
+  line-height: 1; margin-bottom: 1rem;
+  display: block;
+}
+
+.step-icon {
+  font-size: 1.5rem; margin-bottom: 1rem; display: block;
+}
+
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.step-body {
+  font-size: 1rem; color: var(--text-mid);
+  line-height: 1.7;
+}
+
+/* ─── PACKAGES ─── */
+.packages-intro {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.package-card {
+  background: var(--warm-white);
+  border-right: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background 0.3s;
+  display: flex; flex-direction: column;
+}
+
+.package-card:last-child { border-right: none; }
+
+.package-card.featured {
+  background: var(--navy);
+  color: #fff;
+}
+
+.package-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.75rem;
+}
+
+.package-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.package-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin: 1rem 0 0.25rem;
+}
+
+.package-price-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.1em;
+  color: var(--text-light);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.package-card.featured .package-price-sub { color: rgba(255,255,255,0.45); }
+
+.package-size {
+  font-size: 0.95rem; color: var(--text-mid);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.package-card.featured .package-size { color: rgba(255,255,255,0.55); border-color: rgba(201,150,58,0.2); }
+
+.package-features {
+  list-style: none; flex: 1;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.package-features li {
+  font-size: 0.95rem; color: var(--text-mid);
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.package-card.featured .package-features li { color: rgba(255,255,255,0.7); }
+
+.feature-check {
+  color: var(--gold); font-size: 0.8rem;
+  flex-shrink: 0; margin-top: 0.2rem;
+}
+
+.feature-plus {
+  color: var(--gold); font-size: 0.8rem;
+  flex-shrink: 0; margin-top: 0.2rem; font-weight: 700;
+}
+
+.package-cta {
+  display: block; text-align: center;
+  padding: 0.85rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px;
+  transition: all 0.25s;
+  margin-top: auto;
+}
+
+.package-cta:hover { background: var(--gold); color: var(--navy); }
+
+.package-card.featured .package-cta {
+  background: var(--gold); color: var(--navy);
+  border-color: var(--gold);
+}
+
+.package-card.featured .package-cta:hover {
+  background: var(--gold-light); border-color: var(--gold-light);
+}
+
+.pilot-banner {
+  text-align: center; margin-top: 2rem;
+  padding: 1.2rem 2rem;
+  background: rgba(201,150,58,0.08);
+  border: 1px solid rgba(201,150,58,0.2);
+  border-radius: 2px;
+}
+
+.pilot-banner p {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem; color: var(--text-mid);
+}
+
+.pilot-banner strong { color: var(--gold); }
+
+/* ─── DELIVERABLES ─── */
+.deliverables-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 4rem;
+}
+
+.deliverable-card {
+  background: var(--cream);
+  border: 1px solid rgba(201,150,58,0.12);
+  padding: 1.8rem;
+  border-radius: 2px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.deliverable-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.deliverable-icon {
+  font-size: 1.5rem; margin-bottom: 0.8rem; display: block;
+}
+
+.deliverable-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.deliverable-body {
+  font-size: 0.95rem; color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* ─── GPT SECTION ─── */
+.gpt-feature {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+
+.gpt-visual {
+  background: linear-gradient(135deg, #0D1B2A 0%, #0a2035 100%);
+  border: 1px solid rgba(201,150,58,0.2);
+  border-radius: 2px;
+  padding: 2.5rem;
+  position: relative; overflow: hidden;
+}
+
+.gpt-visual::before {
+  content: '';
+  position: absolute; top: -50%; right: -30%;
+  width: 300px; height: 300px;
+  background: radial-gradient(ellipse, rgba(201,150,58,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.chat-bubble {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201,150,58,0.12);
+  border-radius: 4px 4px 4px 0;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem; line-height: 1.6;
+  color: rgba(255,255,255,0.75);
+  position: relative;
+}
+
+.chat-bubble.response {
+  background: rgba(201,150,58,0.08);
+  border-color: rgba(201,150,58,0.2);
+  border-radius: 4px 4px 0 4px;
+  color: rgba(255,255,255,0.85);
+}
+
+.chat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.4rem; display: block;
+}
+
+.gpt-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+  color: #fff; margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.gpt-content h3 em { font-style: italic; color: var(--gold-light); }
+
+.gpt-content p {
+  font-size: 1.1rem; font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8; margin-bottom: 1rem;
+}
+
+.gpt-use-cases {
+  margin-top: 1.5rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+
+.use-case {
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  font-size: 1rem; color: rgba(255,255,255,0.65);
+}
+
+.use-case-dot {
+  width: 6px; height: 6px;
+  background: var(--gold); border-radius: 50%;
+  flex-shrink: 0; margin-top: 0.55rem;
+}
+
+/* ─── DELIVERY FORMAT ─── */
+.delivery-feature {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  margin-top: 4rem;
+}
+
+.delivery-mockup {
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mockup-bar {
+  background: rgba(255,255,255,0.04);
+  padding: 0.8rem 1.2rem;
+  display: flex; gap: 0.5rem; align-items: center;
+  border-bottom: 1px solid rgba(201,150,58,0.1);
+}
+
+.mockup-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.mockup-dot.red { background: #FF5F57; }
+.mockup-dot.yellow { background: #FEBC2E; }
+.mockup-dot.green { background: #28C840; }
+
+.mockup-url {
+  flex: 1; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 3px; padding: 0.2rem 0.8rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; color: rgba(255,255,255,0.4);
+  margin-left: 0.5rem;
+}
+
+.mockup-body {
+  padding: 1.5rem;
+}
+
+.mockup-header {
+  border-bottom: 1px solid rgba(201,150,58,0.15);
+  padding-bottom: 1rem; margin-bottom: 1rem;
+}
+
+.mockup-church {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.3rem;
+}
+
+.mockup-sermon-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: #fff; line-height: 1.2;
+}
+
+.mockup-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; color: rgba(255,255,255,0.3);
+  margin-top: 0.3rem;
+}
+
+.mockup-sections {
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+
+.mockup-section {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,150,58,0.08);
+  border-radius: 2px; padding: 0.7rem 1rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.mockup-section-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+}
+
+.mockup-section-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem; padding: 0.15rem 0.5rem;
+  background: rgba(201,150,58,0.15);
+  color: var(--gold); border-radius: 10px;
+}
+
+.delivery-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 700;
+  margin-bottom: 1rem; line-height: 1.2;
+}
+
+.delivery-content p {
+  font-size: 1.05rem; color: var(--text-mid);
+  line-height: 1.8; margin-bottom: 1rem;
+}
+
+.delivery-formats {
+  display: flex; gap: 1rem; margin-top: 1.5rem;
+}
+
+.format-pill {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-mid);
+}
+
+.format-icon { color: var(--gold); }
+
+/* ─── ADDONS ─── */
+.addons-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+
+.addon-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,150,58,0.12);
+  padding: 2rem; border-radius: 2px;
+  transition: border-color 0.3s;
+}
+
+.addon-card:hover { border-color: rgba(201,150,58,0.4); }
+
+.addon-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.addon-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: #fff;
+}
+
+.addon-price {
+  text-align: right;
+}
+
+.addon-price-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--gold);
+}
+
+.addon-price-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.35);
+  display: block; text-align: right;
+}
+
+.addon-body {
+  font-size: 0.98rem; color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+/* ─── FAQ ─── */
+.faq-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0 5rem; margin-top: 4rem;
+}
+
+.faq-section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  grid-column: 1 / -1;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-q {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 600;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  transition: color 0.25s;
+  line-height: 1.4;
+}
+
+.faq-q:hover { color: var(--gold); }
+
+.faq-toggle {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.2rem; color: var(--gold);
+  flex-shrink: 0; transition: transform 0.3s;
+  line-height: 1;
+  user-select: none;
+}
+
+.faq-a {
+  font-size: 1rem; color: var(--text-mid);
+  line-height: 1.8; margin-top: 1rem;
+  display: none;
+}
+
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-item.open .faq-q { color: var(--gold); }
+
+/* ─── TESTIMONIAL ─── */
+.testimonial-section {
+  text-align: center; padding: 6rem 4rem;
+  background: linear-gradient(180deg, var(--navy) 0%, #0a1a28 100%);
+  position: relative; overflow: hidden;
+}
+
+.testimonial-section::before {
+  content: '\201C';
+  position: absolute; top: -2rem; left: 50%; transform: translateX(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 20rem; font-weight: 900;
+  color: rgba(201,150,58,0.04);
+  line-height: 1; pointer-events: none;
+}
+
+.testimonial-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-style: italic; font-weight: 400;
+  color: rgba(255,255,255,0.85);
+  max-width: 750px; margin: 0 auto 2rem;
+  line-height: 1.55; position: relative;
+}
+
+.testimonial-attr {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── CTA ─── */
+.cta-section {
+  background: var(--navy);
+  padding: 7rem 4rem;
+  text-align: center;
+  border-top: 1px solid rgba(201,150,58,0.15);
+}
+
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900; color: #fff;
+  margin-bottom: 1rem; line-height: 1.1;
+}
+
+.cta-section h2 em { font-style: italic; color: var(--gold-light); }
+
+.cta-section p {
+  font-size: 1.2rem; color: rgba(255,255,255,0.55);
+  max-width: 550px; margin: 0 auto 3rem;
+  line-height: 1.7;
+}
+
+.cta-note {
+  margin-top: 1.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--deep);
+  border-top: 1px solid rgba(201,150,58,0.08);
+  padding: 3rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700;
+  color: var(--gold);
+}
+
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.25);
+}
+
+.footer-links {
+  display: flex; gap: 2rem;
+}
+
+.footer-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); text-decoration: none;
+  transition: color 0.25s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .section { padding: 4rem 1.5rem; }
+  .pastor-grid, .gpt-feature, .delivery-feature { grid-template-columns: 1fr; gap: 2rem; }
+  .process-steps { grid-template-columns: 1fr; }
+  .package-grid { grid-template-columns: 1fr 1fr; }
+  .deliverables-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; gap: 0; }
+  .addons-grid { grid-template-columns: 1fr; }
+  .delivery-formats { flex-wrap: wrap; }
+  footer { flex-direction: column; text-align: center; }
+  .testimonial-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 600px) {
+  .package-grid { grid-template-columns: 1fr; }
+  .hero-proof { gap: 1.5rem; }
+  .proof-item { border-left: none; padding-left: 0; }
+  .hero-actions { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" style="display:flex; align-items:center; gap:0.65rem; text-decoration:none;">
+    <svg width="22" height="18" viewBox="0 0 52 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="5.5" r="3" fill="#C9963A"/>
+      <line x1="26" y1="8.8" x2="26" y2="15.5" stroke="#C9963A" stroke-width="1.3" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="15" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="37" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="18.5" y2="1" stroke="#C9963A" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="33.5" y2="1" stroke="#C9963A" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+      <path d="M3.5 17.5 C3.5 17.5 13.5 15.2 26 17.5 L26 41 C13.5 38.5 3.5 41 3.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="8.5" y1="22.5" x2="21.5" y2="22.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="8.5" y1="26.5" x2="19.5" y2="26.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="8.5" y1="30.5" x2="21.5" y2="30.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <path d="M48.5 17.5 C48.5 17.5 38.5 15.2 26 17.5 L26 41 C38.5 38.5 48.5 41 48.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="43.5" y1="22.5" x2="30.5" y2="22.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="43.5" y1="26.5" x2="31.5" y2="26.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="43.5" y1="30.5" x2="30.5" y2="30.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="26" y1="17.5" x2="26" y2="41" stroke="#C9963A" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div style="display:flex; flex-direction:column; gap:1px;">
+      <span style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:0.85rem; color:rgba(255,255,255,0.88); line-height:1; letter-spacing:0.02em;">Ministry</span>
+      <span style="font-family:'DM Mono',monospace; font-weight:500; font-size:0.52rem; color:#C9963A; letter-spacing:0.28em; text-transform:uppercase; line-height:1;">AI Works</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#packages">Packages</a>
+    <a href="#deliverables">Deliverables</a>
+    <a href="#samples">Samples</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://calendly.com/mike-ennis1911/ministry-ai-works" class="nav-cta" target="_blank" rel="noopener">Schedule a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-cross"></div>
+  <div class="hero-line-h"></div>
+  <div class="hero-line-v"></div>
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:0.8rem; margin-bottom:1rem; opacity:0; animation:fadeUp 0.8s 0.1s forwards;">
+    <svg width="56" height="45" viewBox="0 0 52 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="5.5" r="3" fill="#C9963A"/>
+      <line x1="26" y1="8.8" x2="26" y2="15.5" stroke="#C9963A" stroke-width="1.3" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="15" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="37" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="18.5" y2="1" stroke="#C9963A" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="33.5" y2="1" stroke="#C9963A" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+      <path d="M3.5 17.5 C3.5 17.5 13.5 15.2 26 17.5 L26 41 C13.5 38.5 3.5 41 3.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="8.5" y1="22.5" x2="21.5" y2="22.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="8.5" y1="26.5" x2="19.5" y2="26.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="8.5" y1="30.5" x2="21.5" y2="30.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="8.5" y1="34.5" x2="18" y2="34.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <path d="M48.5 17.5 C48.5 17.5 38.5 15.2 26 17.5 L26 41 C38.5 38.5 48.5 41 48.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="43.5" y1="22.5" x2="30.5" y2="22.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="43.5" y1="26.5" x2="31.5" y2="26.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="43.5" y1="30.5" x2="30.5" y2="30.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="43.5" y1="34.5" x2="32.5" y2="34.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <line x1="26" y1="17.5" x2="26" y2="41" stroke="#C9963A" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:0.25rem;">
+      <span style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:1.15rem; color:rgba(255,255,255,0.85); line-height:1; letter-spacing:0.03em;">Ministry</span>
+      <div style="width:90px; height:1px; background:linear-gradient(90deg, transparent, rgba(201,150,58,0.45), transparent);"></div>
+      <span style="font-family:'DM Mono',monospace; font-weight:500; font-size:0.6rem; color:#C9963A; letter-spacing:0.32em; text-transform:uppercase; line-height:1;">AI Works</span>
+    </div>
+  </div>
+  <span class="hero-eyebrow">Houston, TX — Ministry · Technology · Monday Morning</span>
+
+  <h1>
+    Your Sunday Sermon,
+    <em>Alive All Week.</em>
+  </h1>
+
+  <p class="hero-sub">
+    We turn your pastor's Sunday message into a complete week of ministry content — delivered every Monday morning in your pastor's voice. Zero effort from your team.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#pilot" class="btn-primary">Start Your Free 30-Day Pilot</a>
+    <a href="#packages" class="btn-secondary">View Packages</a>
+  </div>
+
+  <a href="#testimonials" style="
+    font-family:'DM Mono',monospace;
+    font-size:0.65rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.35);
+    text-decoration:none;
+    margin-top:0.5rem;
+    transition:color 0.25s;
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    opacity:0;
+    animation:fadeUp 0.9s 1s forwards;
+  " onmouseover="this.style.color='#C9963A'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">
+    See What Pastors Are Saying
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 1L6 11M6 11L2 7M6 11L10 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+    <div class="proof-item">
+      <span class="proof-num">16</span>
+      <span class="proof-label">Weekly Deliverables</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">30</span>
+      <span class="proof-label">Day Free Pilot</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">0</span>
+      <span class="proof-label">Church Effort Required</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">15</span>
+      <span class="proof-label">Min Onboarding</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="section section-dark" id="about">
+  <div class="section-inner">
+    <div class="pastor-grid">
+      <div class="pastor-img-wrap reveal">
+        <div class="pastor-img-frame">
+          <div class="pastor-monogram">
+  <svg width="80" height="64" viewBox="0 0 52 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="26" cy="5.5" r="3" fill="#C9963A"/>
+    <line x1="26" y1="8.8" x2="26" y2="15.5" stroke="#C9963A" stroke-width="1.3" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
+    <line x1="26" y1="5.5" x2="15" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+    <line x1="26" y1="5.5" x2="37" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+    <line x1="26" y1="5.5" x2="18.5" y2="1" stroke="#C9963A" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+    <line x1="26" y1="5.5" x2="33.5" y2="1" stroke="#C9963A" stroke-width="0.8" opacity="0.35" stroke-linecap="round"/>
+    <path d="M3.5 17.5 C3.5 17.5 13.5 15.2 26 17.5 L26 41 C13.5 38.5 3.5 41 3.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="8.5" y1="22.5" x2="21.5" y2="22.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <line x1="8.5" y1="26.5" x2="19.5" y2="26.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <line x1="8.5" y1="30.5" x2="21.5" y2="30.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <line x1="8.5" y1="34.5" x2="18" y2="34.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <path d="M48.5 17.5 C48.5 17.5 38.5 15.2 26 17.5 L26 41 C38.5 38.5 48.5 41 48.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="43.5" y1="22.5" x2="30.5" y2="22.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <line x1="43.5" y1="26.5" x2="31.5" y2="26.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <line x1="43.5" y1="30.5" x2="30.5" y2="30.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <line x1="43.5" y1="34.5" x2="32.5" y2="34.5" stroke="#C9963A" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+    <line x1="26" y1="17.5" x2="26" y2="41" stroke="#C9963A" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>
+</div>
+          <div class="pastor-title-block">
+            <div class="pastor-name">Pastor Mike Ennis</div>
+            <div class="pastor-credentials">Founder — Ministry AI Works</div>
+          </div>
+          <div class="pastor-badge-grid">
+            <div class="pastor-badge">
+              <div class="badge-num">30+</div>
+              <div class="badge-text">Years Enterprise IT</div>
+            </div>
+            <div class="pastor-badge">
+              <div class="badge-num">15+</div>
+              <div class="badge-text">Years Ministry</div>
+            </div>
+            <div class="pastor-badge">
+              <div class="badge-num">M.Div</div>
+              <div class="badge-text">Masters Focus — Divinity & Counseling</div>
+            </div>
+            <div class="pastor-badge">
+              <div class="badge-num">10+</div>
+              <div class="badge-text">Years Prison & Recovery Ministry</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pastor-bio reveal reveal-delay-2">
+        <h3>Not a marketer<br>who serves churches.<br><em>A minister who built<br>a technology system.</em></h3>
+        <p>Ministry AI Works was founded on one conviction: the pastor's voice is too valuable to disappear by Monday. I'm an ordained minister with a Master's focus in Divinity and Counseling — and I've spent 30 years building enterprise technology systems.</p>
+        <p>I've led men's recovery ministry, served in prison ministry through Kairos, and stood behind a pulpit for more than 10 years. I understand the weight of what your pastor preaches — and I've built the system that keeps it working all week.</p>
+        <p>No marketing agency. No generic AI templates. A minister who understands both the pulpit and the platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-white" id="how-it-works">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">The Process</span>
+      <h2 class="section-title">One sermon. One Monday morning.<br>A full week of ministry.</h2>
+      <p class="section-body">After a 15-minute onboarding call, the church's only job is to preach. We handle everything else — automatically, every week, without being asked.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <span class="step-num">01</span>
+        <span class="step-icon">🎙️</span>
+        <div class="step-title">Your Pastor Preaches</div>
+        <div class="step-body">Sunday's sermon is published to your YouTube channel, Facebook Live, or website — wherever you already stream. Nothing changes on your end.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <span class="step-num">02</span>
+        <span class="step-icon">⚡</span>
+        <div class="step-title">We Find It Automatically</div>
+        <div class="step-body">Our automation detects the new sermon, transcribes it in minutes, and begins building your complete content packet — all before your team has morning coffee.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <span class="step-num">03</span>
+        <span class="step-icon">📬</span>
+        <div class="step-title">Monday Delivery</div>
+        <div class="step-body">By 10am every Monday, your church receives a branded PDF packet and a unique HTML sermon landing page — every deliverable, fully formatted, ready to publish.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section section-cream" id="packages">
+  <div class="section-inner">
+    <div class="packages-intro reveal">
+      <span class="section-tag">Packages</span>
+      <h2 class="section-title">One decision. The package that fits your church.</h2>
+      <p class="section-body" style="margin: 0 auto;">Every package includes a free 30-day pilot, Digital Presence Audit, branded PDF, and HTML sermon landing page. No contracts. No setup fees.</p>
+    </div>
+
+    <div class="package-grid reveal" style="margin-top: 3rem;">
+
+      <!-- Package 1 -->
+      <div class="package-card">
+        <div class="package-tag">Package 01</div>
+        <div class="package-name">The Foundation</div>
+        <div class="package-price">$497</div>
+        <div class="package-price-sub">per month</div>
+        <div class="package-size">Ideal for churches under 300 in weekly attendance. Pastor makes the decision.</div>
+        <ul class="package-features">
+          <li><span class="feature-check">✦</span> 7 Social Media Posts (Mon–Sun)</li>
+          <li><span class="feature-check">✦</span> Congregation Email</li>
+          <li><span class="feature-check">✦</span> Sermon Summary + Pull Quotes</li>
+          <li><span class="feature-check">✦</span> Weekly Prayer Request Guide</li>
+          <li><span class="feature-check">✦</span> Sermon FAQ Document (5–8 Q&As)</li>
+          <li><span class="feature-check">✦</span> Glossary of Terms (5–8 defs)</li>
+          <li><span class="feature-check">✦</span> 5-Day Devotional (Mon–Fri)</li>
+          <li><span class="feature-check">✦</span> Digital Presence Audit</li>
+          <li><span class="feature-check">✦</span> Branded PDF Packet</li>
+        </ul>
+        <a href="#pilot" class="package-cta">Start Free Pilot</a>
+      </div>
+
+      <!-- Package 2 -->
+      <div class="package-card">
+        <div class="package-tag">Package 02</div>
+        <div class="package-name">The Essentials</div>
+        <div class="package-price">$997</div>
+        <div class="package-price-sub">per month</div>
+        <div class="package-size">Growing churches 300–800 attendance. Exec Pastor or Sr. Pastor decides.</div>
+        <ul class="package-features">
+          <li><span class="feature-check">✦</span> Everything in Foundation</li>
+          <li><span class="feature-plus">+</span> Bible Study / Small Group Guide</li>
+          <li><span class="feature-plus">+</span> HTML Sermon Landing Page</li>
+        </ul>
+        <a href="#pilot" class="package-cta">Start Free Pilot</a>
+      </div>
+
+      <!-- Package 3 — Featured -->
+      <div class="package-card featured">
+        <div class="package-tag">Package 03 — Most Popular</div>
+        <div class="package-name">The Ministry System</div>
+        <div class="package-price">$1,997</div>
+        <div class="package-price-sub">per month</div>
+        <div class="package-size">Established churches 800–3,000. Executive Pastor or Comms Director.</div>
+        <ul class="package-features">
+          <li><span class="feature-check">✦</span> Everything in Essentials</li>
+          <li><span class="feature-plus">+</span> Cultural & Historical Insights</li>
+          <li><span class="feature-plus">+</span> 3 Video Clip Scripts + Timestamps</li>
+        </ul>
+        <a href="#pilot" class="package-cta">Start Free Pilot</a>
+      </div>
+
+      <!-- Package 4 -->
+      <div class="package-card">
+        <div class="package-tag">Package 04</div>
+        <div class="package-name">The Full Partnership</div>
+        <div class="package-price">$2,997</div>
+        <div class="package-price-sub">per month</div>
+        <div class="package-size">Large churches 3,000+. Comms Director, Exec Pastor, or Chief of Staff.</div>
+        <ul class="package-features">
+          <li><span class="feature-check">✦</span> Everything in Ministry System</li>
+          <li><span class="feature-plus">+</span> Ask The Pastor GPT (included)</li>
+          <li><span class="feature-plus">+</span> Monthly Strategy Call</li>
+        </ul>
+        <a href="#pilot" class="package-cta">Start Free Pilot</a>
+      </div>
+    </div>
+
+    <div class="pilot-banner reveal" style="margin-top: 2rem;">
+      <p>🎁 <strong>Free 30-day pilot included with every package</strong> — four weeks of Foundation-level content: 7 social posts, congregation email, sermon summary, prayer guide, FAQ, glossary, branded PDF, and HTML landing page. No credit card. No contract. Upgrade to your chosen package after the pilot — or walk away owing nothing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="section section-white" id="deliverables">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">What You Receive</span>
+      <h2 class="section-title">One sermon becomes<br>a week of ministry.</h2>
+      <p class="section-body">Every deliverable is built from your pastor's actual sermon — their text, their illustrations, their voice. No templates. No generic content.</p>
+    </div>
+
+    <div class="deliverables-grid">
+      <div class="deliverable-card reveal reveal-delay-1">
+        <span class="deliverable-icon">📱</span>
+        <div class="deliverable-title">7 Social Media Posts</div>
+        <div class="deliverable-body">Monday through Sunday — platform-optimized for Facebook, Instagram, and X. Each post extends the sermon's message into the congregation's daily feed.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-2">
+        <span class="deliverable-icon">✉️</span>
+        <div class="deliverable-title">Congregation Email</div>
+        <div class="deliverable-body">A Monday morning email in the pastor's exact voice — extending Sunday's message, challenging the congregation, and connecting them to the week ahead.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-3">
+        <span class="deliverable-icon">🙏</span>
+        <div class="deliverable-title">Weekly Prayer Request Guide</div>
+        <div class="deliverable-body">Specific, scripture-anchored prayer prompts for members and community outreach — connecting Sunday's message to the congregation's prayer life all week.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-1">
+        <span class="deliverable-icon">❓</span>
+        <div class="deliverable-title">Sermon FAQ Document</div>
+        <div class="deliverable-body">5–8 questions the sermon raised — with full pastoral answers in the pastor's voice. Doctrinally grounded using seminary-level research. Invaluable for seekers and small group leaders.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-2">
+        <span class="deliverable-icon">📖</span>
+        <div class="deliverable-title">Glossary of Terms</div>
+        <div class="deliverable-body">5–8 ministry terms from the sermon defined in plain, welcoming language. Builds week by week into a permanent Master Glossary — the most powerful quiet outreach tool a church can have.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-3">
+        <span class="deliverable-icon">📅</span>
+        <div class="deliverable-title">5-Day Devotional</div>
+        <div class="deliverable-body">A Mon–Fri personal study built from Sunday's sermon — reflection questions, scripture, and prayer in the pastor's own voice. Members stay engaged with the message all week.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-1">
+        <span class="deliverable-icon">📚</span>
+        <div class="deliverable-title">Bible Study Guide</div>
+        <div class="deliverable-body">A complete small group or Connect Group study guide tied directly to Sunday's text — opening questions, background, discussion questions, and application challenge.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-2">
+        <span class="deliverable-icon">🏛️</span>
+        <div class="deliverable-title">Cultural & Historical Insights</div>
+        <div class="deliverable-body">3–5 entries per week bringing the biblical world to life — Roman culture, Jewish customs, Greek word studies, archaeological context. Researched using Logos Bible Software.</div>
+      </div>
+      <div class="deliverable-card reveal reveal-delay-3">
+        <span class="deliverable-icon">🎬</span>
+        <div class="deliverable-title">Video Clip Scripts + Timestamps</div>
+        <div class="deliverable-body">3 Reels/Shorts/TikTok-ready scripts per week with exact sermon timestamps so your video team knows precisely where to clip. The highest-reach content format, ready to execute.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY FORMAT -->
+<section class="section section-cream" id="format">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Delivery Format</span>
+      <h2 class="section-title">Not a Google Doc.<br>A finished product.</h2>
+    </div>
+    <div class="delivery-feature">
+      <div class="delivery-mockup reveal">
+        <div class="mockup-bar">
+          <div class="mockup-dot red"></div>
+          <div class="mockup-dot yellow"></div>
+          <div class="mockup-dot green"></div>
+          <div class="mockup-url">ministryaiworks.notion.site/fallbrook/2026-04-27</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-header">
+            <div class="mockup-church">Fallbrook Church — Week of April 27, 2026</div>
+            <div class="mockup-sermon-title">"The God Who Runs" — Luke 15:11–24</div>
+            <div class="mockup-date">Delivered Monday, April 28 · 10:02 AM</div>
+          </div>
+          <div class="mockup-sections">
+            <div class="mockup-section">
+              <span class="mockup-section-name">7 Social Posts</span>
+              <span class="mockup-section-badge">Ready to Publish</span>
+            </div>
+            <div class="mockup-section">
+              <span class="mockup-section-name">Congregation Email</span>
+              <span class="mockup-section-badge">Ready to Send</span>
+            </div>
+            <div class="mockup-section">
+              <span class="mockup-section-name">5-Day Devotional</span>
+              <span class="mockup-section-badge">Monday–Friday</span>
+            </div>
+            <div class="mockup-section">
+              <span class="mockup-section-name">Sermon FAQ</span>
+              <span class="mockup-section-badge">8 Questions</span>
+            </div>
+            <div class="mockup-section">
+              <span class="mockup-section-name">Bible Study Guide</span>
+              <span class="mockup-section-badge">Small Groups</span>
+            </div>
+            <div class="mockup-section">
+              <span class="mockup-section-name">Glossary of Terms</span>
+              <span class="mockup-section-badge">6 Definitions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-content reveal reveal-delay-2">
+        <h3>Every Monday morning,<br>your congregation gets a link.</h3>
+        <p>Ministry AI Works delivers your complete weekly content packet in two formats — both included in every package.</p>
+        <p>A <strong>branded PDF</strong> with your church logo, brand colors, and sermon series graphic — formatted and ready to print, email, or upload to your app.</p>
+        <p>And an <strong>HTML sermon landing page</strong> — a clean, mobile-responsive Notion public page with a unique URL per sermon. Paste the link in your congregation email and your people find everything in one place all week long.</p>
+        <p>No web developer. No CMS. No Google Docs. A finished product, every Monday, without exception.</p>
+        <div class="delivery-formats">
+          <div class="format-pill">
+            <span class="format-icon">📄</span> Branded PDF
+          </div>
+          <div class="format-pill">
+            <span class="format-icon">🌐</span> HTML Landing Page
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASK THE PASTOR GPT -->
+<section class="section section-dark" id="gpt">
+  <div class="section-inner">
+    <div class="gpt-feature">
+      <div class="gpt-visual reveal">
+        <span class="chat-label">Member — Tuesday 2:14 AM</span>
+        <div class="chat-bubble">
+          Pastor, the sermon Sunday about the prodigal son really hit me. I've been struggling with addiction again and I feel too ashamed to come back to the church. What would you say to me?
+        </div>
+        <span class="chat-label" style="margin-top: 1.5rem;">Ask The Pastor GPT — Response</span>
+        <div class="chat-bubble response">
+          I want you to hear this clearly: the father in that story didn't wait for the son to clean himself up before he ran. He saw him while he was still a long way off. Your shame doesn't disqualify you — it's exactly the condition grace is designed for. The church isn't a museum for perfect people. It's a hospital for people who know they need healing. Come back. You are wanted here.
+        </div>
+      </div>
+
+      <div class="gpt-content reveal reveal-delay-2">
+        <h3>The pastor's wisdom,<br><em>available to everyone,<br>anytime.</em></h3>
+        <p>The Ask The Pastor GPT is trained on your pastor's complete sermon archive — years of preaching, theology, and pastoral voice. When someone interacts with it, they're engaging with the pastor's actual wisdom, not a generic chatbot.</p>
+        <p>Available 24/7 through a link on your church website. No app download. No staff involvement.</p>
+        <div class="gpt-use-cases">
+          <div class="use-case"><div class="use-case-dot"></div><span>Members in crisis who need pastoral guidance at 2am</span></div>
+          <div class="use-case"><div class="use-case-dot"></div><span>Seekers exploring faith before they ever visit</span></div>
+          <div class="use-case"><div class="use-case-dot"></div><span>Men in recovery needing encouragement between sessions</span></div>
+          <div class="use-case"><div class="use-case-dot"></div><span>New members learning the pastor's theological framework</span></div>
+          <div class="use-case"><div class="use-case-dot"></div><span>Discipleship deepening beyond Sunday attendance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLES -->
+<section class="section section-white" id="samples">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">See It Before You Decide</span>
+      <h2 class="section-title">Real content. Real sermons.<br>Real pastor's voice.</h2>
+      <p class="section-body">Every sample below was built from an actual Sunday sermon — just like what your church would receive every Monday morning.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;">
+
+      <!-- Sample 1 -->
+      <div class="deliverable-card sample-card reveal reveal-delay-1" style="cursor:pointer;" data-target="sample1">
+        <span class="deliverable-icon">✉️</span>
+        <div class="deliverable-title">Congregation Email Sample</div>
+        <div class="deliverable-body" style="margin-bottom:1rem;">From a recent Houston-area sermon on Luke 15. Delivered in the pastor's voice — Monday morning ready.</div>
+        <div class="sample-toggle-label" data-sample="sample1" style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.5rem;">Click to expand ↓</div>
+        <div id="sample1" class="sample-content" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-light); margin-bottom:0.5rem;">Subject: The God Who Runs</div>
+          <div style="font-size:0.95rem; line-height:1.75; color:var(--text-mid);">
+            <p style="margin-bottom:0.8rem;">Church Family,</p>
+            <p style="margin-bottom:0.8rem;">Jesus didn't describe a God who waits patiently at the door. He described a Father who <em>runs.</em> Who sees his son from a long way off. Who doesn't wait for an explanation. Who throws a robe around shoulders that are still covered in shame.</p>
+            <p style="margin-bottom:0.8rem;">That's the God Sunday's message was about. Not a God who forgives reluctantly — but a God whose love outruns our worst decision, our longest detour, our most shameful moment.</p>
+            <p style="margin-bottom:0.8rem;">This week I want you to sit with one question: <strong>Where in your life are you still expecting God to be disappointed in you?</strong> Because the parable says otherwise.</p>
+            <p>Grateful to be your pastor,<br><em>Pastor [Name]</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample 2 -->
+      <div class="deliverable-card sample-card reveal reveal-delay-2" style="cursor:pointer;" data-target="sample2">
+        <span class="deliverable-icon">❓</span>
+        <div class="deliverable-title">Sermon FAQ Sample</div>
+        <div class="deliverable-body" style="margin-bottom:1rem;">Five Q&As built from the same Luke 15 sermon — ready for the church website, small group leaders, or social content.</div>
+        <div class="sample-toggle-label" data-sample="sample2" style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.5rem;">Click to expand ↓</div>
+        <div id="sample2" class="sample-content" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+              <div style="font-family:'Playfair Display',serif; font-weight:600; font-size:0.95rem; margin-bottom:0.4rem;">Q: Did the younger son deserve to come home?</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.7;">No — and that's exactly the point. He'd squandered his inheritance, dishonored his family, and hit rock bottom. But Jesus doesn't tell this story to establish what we deserve. He tells it to reveal what the Father is like. The welcome wasn't earned. It was given.</div>
+            </div>
+            <div>
+              <div style="font-family:'Playfair Display',serif; font-weight:600; font-size:0.95rem; margin-bottom:0.4rem;">Q: What does it mean that the father "ran"?</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.7;">In first-century Jewish culture, a man of dignity did not run — it was considered undignified. For the father to run means he completely abandoned his social standing to reach his son. That's the picture of God Jesus is painting: one who throws dignity aside to close the distance between himself and his child.</div>
+            </div>
+            <div>
+              <div style="font-family:'Playfair Display',serif; font-weight:600; font-size:0.95rem; margin-bottom:0.4rem;">Q: Why does the older brother get upset?</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.7;">The older brother represents religious people who keep all the rules and resent grace being extended to those who didn't. His anger reveals a transactional view of relationship with God — "I've earned this, they haven't." Jesus ends the parable without resolving the older brother's anger, leaving the question open for us.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample 3 -->
+      <div class="deliverable-card sample-card reveal reveal-delay-3" style="cursor:pointer;" data-target="sample3">
+        <span class="deliverable-icon">📖</span>
+        <div class="deliverable-title">Glossary of Terms Sample</div>
+        <div class="deliverable-body" style="margin-bottom:1rem;">Plain-language definitions of terms from the same sermon — written for first-time visitors and seekers.</div>
+        <div class="sample-toggle-label" data-sample="sample3" style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.5rem;">Click to expand ↓</div>
+        <div id="sample3" class="sample-content" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div style="padding:0.9rem; background:var(--cream); border:1px solid var(--border-light); border-radius:2px;">
+              <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Parable</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.65;">A short story Jesus told to teach a spiritual truth. Parables use everyday situations — farming, family life, business — to explain something about God and His Kingdom. They're not just illustrations; they're designed to make you see yourself in the story.</div>
+            </div>
+            <div style="padding:0.9rem; background:var(--cream); border:1px solid var(--border-light); border-radius:2px;">
+              <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Prodigal</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.65;">Recklessly wasteful. The "prodigal" son wasted everything he had. But the word also carries a secondary meaning — excessive, extravagant. By the end of the story, it's not just the son who is prodigal. The father's love is the most extravagant thing in the room.</div>
+            </div>
+            <div style="padding:0.9rem; background:var(--cream); border:1px solid var(--border-light); border-radius:2px;">
+              <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Repentance</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.65;">More than feeling sorry. Repentance means turning around — changing direction. The younger son "came to himself" (Luke 15:17) and turned toward home. In the New Testament, repentance is always paired with a new direction, not just a new feeling.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample 4 -->
+      <div class="deliverable-card sample-card reveal reveal-delay-1" style="cursor:pointer;" data-target="sample4">
+        <span class="deliverable-icon">🙏</span>
+        <div class="deliverable-title">Prayer Request Guide Sample</div>
+        <div class="deliverable-body" style="margin-bottom:1rem;">Monday–Sunday prayer prompts for members and community outreach — anchored in Sunday's text.</div>
+        <div class="sample-toggle-label" data-sample="sample4" style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.5rem;">Click to expand ↓</div>
+        <div id="sample4" class="sample-content" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-direction:column; gap:0.8rem;">
+            <div style="font-size:0.9rem;"><strong style="color:var(--gold);">For Yourself:</strong> <span style="color:var(--text-mid);">Ask God to show you where you've been living like the older brother — earning, not receiving. Pray for the grace to receive what you can't earn.</span></div>
+            <div style="font-size:0.9rem;"><strong style="color:var(--gold);">For Your Family:</strong> <span style="color:var(--text-mid);">Pray for any family member who feels too far gone to come home — to God or to the family. Ask God to be the Father who runs toward them before they finish the sentence.</span></div>
+            <div style="font-size:0.9rem;"><strong style="color:var(--gold);">For Our Church:</strong> <span style="color:var(--text-mid);">Pray that our congregation would be a place where prodigals feel the robe before they finish their apology. That we'd lead with welcome, not with questions.</span></div>
+            <div style="font-size:0.9rem;"><strong style="color:var(--gold);">For Our City:</strong> <span style="color:var(--text-mid);">Pray for the people in Houston who are in the "far country" right now — alone, ashamed, running low. Ask God to send someone into their path who runs toward them the way the father ran.</span></div>
+            <div style="font-size:0.9rem;"><strong style="color:var(--gold);">Outreach Prayer:</strong> <span style="color:var(--text-mid);">Pray for one person by name this week who doesn't know this kind of love is available to them. Ask God for a moment to share it.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample 5 -->
+      <div class="deliverable-card sample-card reveal reveal-delay-2" style="cursor:pointer;" data-target="sample5">
+        <span class="deliverable-icon">🏛️</span>
+        <div class="deliverable-title">Cultural & Historical Insights Sample</div>
+        <div class="deliverable-body" style="margin-bottom:1rem;">Biblical world background from the same sermon — researched at seminary depth, written for everyday members.</div>
+        <div class="sample-toggle-label" data-sample="sample5" style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.5rem;">Click to expand ↓</div>
+        <div id="sample5" class="sample-content" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+              <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:1rem; margin-bottom:0.4rem;">Why a Father Running Was Shocking</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.7;">In first-century Palestinian culture, men of standing — landowners, patriarchs — never ran in public. Running required lifting the robe, which was considered undignified and shameful. For the father to run was a visible act of social humiliation. Jesus' original audience would have gasped. The father shamed himself to spare his son from the walk of shame through the village.</div>
+            </div>
+            <div>
+              <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:1rem; margin-bottom:0.4rem;">The Robe, the Ring, the Sandals</div>
+              <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.7;">Each item the father gives carries specific cultural weight. The "best robe" signals full restoration of honor — the son is clothed in the father's authority. The ring is a signet ring, conferring legal authority to conduct business on the family's behalf. Sandals were worn by free men; slaves went barefoot. All three together communicate: you are fully restored, not merely forgiven.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample 6 -->
+      <div class="deliverable-card sample-card reveal reveal-delay-3" style="cursor:pointer;" data-target="sample6">
+        <span class="deliverable-icon">📅</span>
+        <div class="deliverable-title">Devotional Day Sample</div>
+        <div class="deliverable-body" style="margin-bottom:1rem;">One day from a 5-day devotional built from the same sermon — in the pastor's voice, with reflection and prayer.</div>
+        <div class="sample-toggle-label" data-sample="sample6" style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.5rem;">Click to expand ↓</div>
+        <div id="sample6" class="sample-content" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;">Wednesday — The Robe</div>
+          <div style="font-family:'Playfair Display',serif; font-size:0.95rem; font-style:italic; color:var(--text-dark); margin-bottom:0.8rem;">Luke 15:22</div>
+          <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.75; margin-bottom:1rem;">The son rehearsed his speech the whole way home. He was going to negotiate — offer himself as a hired hand, trade his sonship for a job. But before he could say the second sentence, there was a robe around his shoulders. The father didn't wait for the full apology. He didn't run a credit check on the son's contrition. He gave the robe before the speech was finished.</div>
+          <div style="font-size:0.9rem; color:var(--text-mid); line-height:1.75; margin-bottom:1rem;">Grace interrupts. That's what it does. You don't earn the robe by finishing your apology. The robe comes before you feel worthy of it.</div>
+          <div style="background:var(--cream); border-left:3px solid var(--gold); padding:1rem 1.2rem; margin-bottom:0.8rem;">
+            <div style="font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;">Reflection</div>
+            <div style="font-size:0.88rem; color:var(--text-mid);">Is there an area of your life where you're still rehearsing the speech — trying to get worthy enough to approach God? What would it look like to stop mid-sentence and let the robe land?</div>
+          </div>
+          <div style="font-size:0.88rem; color:var(--text-mid); font-style:italic; line-height:1.65;">Lord, I spend so much time trying to get my apology right before I come to you. Help me to stop mid-sentence. Help me receive what I can't earn. Wrap me in what I don't deserve. Amen.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;" class="reveal">
+      <p style="font-size:1.05rem; color:var(--text-mid); margin-bottom:1.5rem;">Want to see a sample built from <em>your pastor's actual sermon</em>?</p>
+      <a href="mailto:pastormike@ministryaiworks.com?subject=Sample Request" class="btn-primary" style="display:inline-block;">Request a Custom Sample</a>
+    </div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="section section-dark" id="addons">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Add-Ons</span>
+      <h2 class="section-title" style="color:#fff;">Extend your impact.</h2>
+      <p class="section-body">Available with any package. Built once, maintained by us.</p>
+    </div>
+
+    <div class="addons-grid">
+      <div class="addon-card reveal reveal-delay-1">
+        <div class="addon-header">
+          <div class="addon-name">Ask The Pastor GPT</div>
+          <div class="addon-price">
+            <div class="addon-price-main">$2,000 build</div>
+            <span class="addon-price-sub">+ $400/mo maintenance</span>
+          </div>
+        </div>
+        <div class="addon-body">AI trained on your pastor's complete sermon archive. Members and seekers interact with the pastor's wisdom 24/7. Included in Full Partnership. Available as add-on for all other packages.</div>
+      </div>
+
+      <div class="addon-card reveal reveal-delay-2">
+        <div class="addon-header">
+          <div class="addon-name">Church AI Website Chatbot</div>
+          <div class="addon-price">
+            <div class="addon-price-main">$1,200 build</div>
+            <span class="addon-price-sub">+ $100/mo maintenance</span>
+          </div>
+        </div>
+        <div class="addon-body">A 24/7 AI chatbot on your church website that answers first-time visitor questions — service times, location, beliefs, how to join — without any staff involvement. Trained on your church's specific content.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testimonial-section" id="testimonials">
+  <div style="max-width:1100px; margin:0 auto;">
+    <span class="section-tag" style="display:block; text-align:center; margin-bottom:1rem;">What Church Leaders Are Saying</span>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:700; color:#fff; text-align:center; margin-bottom:3rem; line-height:1.2;">Trust matters. These voices help pastors know<br>this is ministry — not generic outsourcing.</h2>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; position:relative; z-index:1;">
+
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,150,58,0.2); border-radius:2px; padding:2.5rem; text-align:left;">
+        <div style="font-size:3rem; color:var(--gold); opacity:0.4; font-family:'Playfair Display',serif; line-height:1; margin-bottom:1rem;">&ldquo;</div>
+        <p style="font-family:'Crimson Pro',serif; font-size:1.2rem; font-style:italic; color:rgba(255,255,255,0.85); line-height:1.7; margin-bottom:1.5rem;">What Pastor Mike delivered wasn't just content — it was a continuation of the ministry. Every piece felt like it came from our pulpit, not from a template. Our congregation stayed connected to Sunday's message all week long.</p>
+        <div style="font-family:'Playfair Display',serif; font-weight:700; color:#fff; font-size:1rem;">Dr. John S. Pyles, Sr.</div>
+        <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.4rem;">Senior Pastor · Tabernacle of Praise Church · Houston, TX</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,150,58,0.2); border-radius:2px; padding:2.5rem; text-align:left;">
+        <div style="font-size:3rem; color:var(--gold); opacity:0.4; font-family:'Playfair Display',serif; line-height:1; margin-bottom:1rem;">&ldquo;</div>
+        <p style="font-family:'Crimson Pro',serif; font-size:1.2rem; font-style:italic; color:rgba(255,255,255,0.85); line-height:1.7; margin-bottom:1.5rem;">I highly recommend Mike Ennis for his leadership and service. He leads with genuine humility and brings broad depth of experience. He is action-oriented, dependable, and consistently follows through. It's a privilege to serve alongside him.</p>
+        <div style="font-family:'Playfair Display',serif; font-weight:700; color:#fff; font-size:1rem;">Pastor Mark Crawford</div>
+        <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:0.4rem;">Senior Pastor · Life Change Ministries · Houston, TX</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section section-white" id="faq">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">Questions</span>
+      <h2 class="section-title">Everything your leadership<br>needs to know.</h2>
+    </div>
+
+    <div class="faq-grid" style="margin-top: 3rem;">
+
+      <!-- Left column -->
+      <div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Is this just generic AI content with our church name dropped in?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">No — and this is the most important distinction. Every piece of content is built from your pastor's actual sermon — their specific text, illustrations, vocabulary, cadence, and theological emphases. We watch the sermon, extract the message, and produce content that sounds like your pastor wrote it personally on Monday morning. No templates. No generic output.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            How do you find the sermon? Do we send it to you?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">No. We find it ourselves. Every Monday morning we check your church's YouTube channel, Facebook Live archive, or website sermon library. If you stream publicly, we have everything we need. The church does nothing.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Will the content sound like our pastor or like AI?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">Your pastor. We build a voice model from their sermon transcripts — capturing vocabulary, cadence, theological emphases, and communication style. By week four of the pilot, most pastors tell us they could send the content without reading it first.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            What does onboarding look like?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">A 15-minute call or one-page form. We capture your sermon source URL, email platform, social handles, theological distinctives, and delivery preferences. That's it. The church never needs to brief us again unless something major changes.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Is there a contract or long-term commitment?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">No. Every package starts with a free 30-day pilot — four complete weeks of full content delivery, no cost, no contract. After the pilot, service runs month-to-month. Cancel anytime with 30 days notice.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Are there setup fees?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">No setup fees. The Digital Presence Audit is included in every package at onboarding at no additional charge. The only one-time fees are for add-on builds — the Ask The Pastor GPT ($2,000) and the Church AI Website Chatbot ($1,200).</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            What if we're not satisfied after the 30-day pilot?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">You owe nothing. The pilot is genuinely free — no invoice, no cancellation process. Ministry AI Works is built on the conviction that the work speaks for itself. If four weeks doesn't demonstrate the value, we haven't done our job.</div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Will the content be doctrinally sound?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">Yes. Every deliverable is reviewed by Pastor Mike Ennis — an ordained minister with a Master's focus in Divinity and Counseling. Cultural and historical content is researched using Logos Bible Software — the same platform used by seminary professors and biblical scholars. We produce theological content the way a trained minister would — carefully, scripturally, and in alignment with your pastor's own convictions.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            What church traditions does Ministry AI Works serve?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">We serve evangelical, Baptist, Pentecostal, Charismatic, non-denominational, and historically Black church traditions — any tradition where the sermon is the centerpiece of worship and the pastor's voice is the primary communication anchor.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            What is the Glossary of Terms and why does it matter?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">Every Sunday, a first-time visitor hears words like "sanctification" or "the blood of the Lamb" and feels excluded without knowing why. The weekly glossary defines 5–8 terms in plain, welcoming language. Over 90 days these compile into a permanent Master Church Glossary — signaling to every outsider: "This church sees you. You're welcome here, even if you don't know the language yet."</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            How does Ministry AI Works handle sensitive topics — grief, addiction, mental health?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">With the same pastoral care the pastor brings to the pulpit. Pastor Mike's background includes 8 years in recovery ministry, men's ministry, prison ministry, and counseling-focused pastoral work. Recovery ministry and mental health content are areas where Ministry AI Works is particularly strong — not areas to avoid.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            What does the HTML Sermon Landing Page look like?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">It's a clean, mobile-responsive web page with a unique URL per sermon. Your team pastes the link into the congregation email and social posts. Members click it and find the week's devotional, FAQ, glossary, Bible study, prayer guide, and social content — all in one organized, branded page. No web developer required. No CMS needed.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Is Ministry AI Works affordable for a small church?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">The Foundation package at $497/mo is designed for smaller churches. For a congregation of 200, that's about $2.50 per member per month — for a professional content system that runs every week without fail. That's less than a part-time hire, less than most church printing budgets, and less than a social media tool plus a freelance writer.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            How is this different from hiring a communications director?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">A communications director in Houston costs $55,000–$75,000/year in salary alone — plus benefits, training, and turnover risk. Ministry AI Works delivers more weekly content volume than most single comms staff members produce, at a fraction of the cost, with no HR overhead, no sick days, and no onboarding period. We start delivering results the first Monday after onboarding.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA / PILOT -->
+<section class="cta-section" id="pilot">
+  <h2>Ready to See What<br><em>Monday Morning Looks Like?</em></h2>
+  <p>Schedule a free 15-minute call with Pastor Mike. He'll walk you through the service — and often builds a sample from your pastor's most recent sermon before the call so you arrive having already seen it.</p>
+  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    <a href="https://calendly.com/mike-ennis1911/ministry-ai-works" class="btn-primary" target="_blank" rel="noopener">Schedule a 15-Minute Call</a>
+    <a href="#pilot" class="btn-secondary" onclick="this.href='mailto:pastormike@ministryaiworks.com'">Start Your Free 30-Day Pilot</a>
+  </div>
+  <p class="cta-note" style="margin-top:1rem;">Prefer email? <a href="mailto:pastormike@ministryaiworks.com" style="color:rgba(255,255,255,0.45); text-decoration:underline; text-underline-offset:3px;">pastormike@ministryaiworks.com</a></p>
+  <p class="cta-note" style="margin-top:0.5rem;">Free 30-day pilot · Foundation-level content · No credit card · No contract · Cancel anytime</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" style="display:flex; align-items:center; gap:0.6rem;">
+    <svg width="20" height="16" viewBox="0 0 52 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="5.5" r="3" fill="#C9963A"/>
+      <line x1="26" y1="8.8" x2="26" y2="15.5" stroke="#C9963A" stroke-width="1.3" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="15" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+      <line x1="26" y1="5.5" x2="37" y2="5.5" stroke="#C9963A" stroke-width="0.9" opacity="0.45" stroke-linecap="round"/>
+      <path d="M3.5 17.5 C3.5 17.5 13.5 15.2 26 17.5 L26 41 C13.5 38.5 3.5 41 3.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M48.5 17.5 C48.5 17.5 38.5 15.2 26 17.5 L26 41 C38.5 38.5 48.5 41 48.5 41 Z" fill="rgba(201,150,58,0.06)" stroke="#C9963A" stroke-width="1.6" stroke-linejoin="round"/>
+      <line x1="26" y1="17.5" x2="26" y2="41" stroke="#C9963A" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div style="display:flex; flex-direction:column; gap:1px;">
+      <span style="font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:0.8rem; color:#C9963A; line-height:1;">Ministry</span>
+      <span style="font-family:'DM Mono',monospace; font-size:0.48rem; color:rgba(201,150,58,0.6); letter-spacing:0.25em; text-transform:uppercase; line-height:1;">AI Works</span>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#packages">Packages</a>
+    <a href="#faq">FAQ</a>
+    <a href="mailto:pastormike@ministryaiworks.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Ministry AI Works · Houston, TX · Founded by Pastor Mike Ennis</div>
+</footer>
+
+<script>
+// Sample toggle — event delegation approach
+document.addEventListener('DOMContentLoaded', function() {
+  var cards = document.querySelectorAll('.sample-card');
+  cards.forEach(function(card) {
+    card.addEventListener('click', function() {
+      var targetId = card.getAttribute('data-target');
+      var content = document.getElementById(targetId);
+      var label = card.querySelector('.sample-toggle-label');
+      if (!content) return;
+
+      var isOpen = content.classList.contains('sample-open');
+
+      // Close all
+      document.querySelectorAll('.sample-content').forEach(function(c) {
+        c.classList.remove('sample-open');
+        c.style.display = 'none';
+      });
+      document.querySelectorAll('.sample-toggle-label').forEach(function(l) {
+        l.textContent = 'Click to expand \u2193';
+      });
+
+      // Open this one if it was closed
+      if (!isOpen) {
+        content.classList.add('sample-open');
+        content.style.display = 'block';
+        if (label) label.textContent = 'Click to collapse \u2191';
+      }
+    });
+  });
+});
+
+// FAQ toggle
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth anchor scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
