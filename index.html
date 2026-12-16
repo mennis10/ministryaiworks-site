@@ -73,6 +73,12 @@ nav {
 }
 .nav-cta:hover { background: var(--gold-light) !important; }
 
+.nav-toggle { display: none; background: none; border: 1px solid rgba(201,150,58,0.35); border-radius: 2px; width: 42px; height: 38px; padding: 0; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.nav-toggle span { display: block; width: 20px; height: 2px; background: var(--gold-light); transition: transform 0.25s, opacity 0.25s; }
+nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* ─── HERO ─── */
 .hero {
   min-height: 100vh;
@@ -949,6 +955,15 @@ footer {
   .delivery-formats { flex-wrap: wrap; }
   footer { flex-direction: column; text-align: center; }
   .testimonial-grid { grid-template-columns: 1fr !important; }
+  .samples-grid { grid-template-columns: 1fr !important; }
+  .hero { overflow-x: clip; }
+  .nav-toggle { display: flex; }
+  nav.open .nav-links { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: rgba(13,27,42,0.98); border-bottom: 1px solid rgba(201,150,58,0.15); padding: 0.5rem 1.5rem 1.25rem; }
+  nav.open .nav-links a { padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; }
+  nav.open .nav-links a.nav-cta { margin-top: 1rem; border-bottom: none; text-align: center; padding: 0.9rem 1rem; }
+  footer { padding: 2.5rem 1.5rem; }
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem 1.5rem; }
+  .cta-note a { word-break: break-all; }
 }
 
 @media (max-width: 600px) {
@@ -986,7 +1001,8 @@ footer {
       <span style="font-family:'DM Mono',monospace; font-weight:500; font-size:0.52rem; color:#C9963A; letter-spacing:0.28em; text-transform:uppercase; line-height:1;">AI Works</span>
     </div>
   </a>
-  <div class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="site-menu">
     <a href="#how-it-works">How It Works</a>
     <a href="#packages">Packages</a>
     <a href="#deliverables">Deliverables</a>
@@ -1480,7 +1496,7 @@ footer {
       <p class="section-body">Every sample below was built from an actual Sunday sermon — just like what your church would receive every Monday morning.</p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;">
+    <div class="samples-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;">
 
       <!-- Sample 1 -->
       <div class="deliverable-card sample-card reveal reveal-delay-1" style="cursor:pointer;" data-target="sample1">
@@ -1680,7 +1696,7 @@ footer {
     <span class="section-tag" style="display:block; text-align:center; margin-bottom:1rem;">What Church Leaders Are Saying</span>
     <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:700; color:#fff; text-align:center; margin-bottom:3rem; line-height:1.2;">Trust matters. These voices help pastors know<br>this is ministry — not generic outsourcing.</h2>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; position:relative; z-index:1;">
+    <div class="testimonial-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; position:relative; z-index:1;">
 
       <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,150,58,0.2); border-radius:2px; padding:2.5rem; text-align:left;">
         <div style="font-size:3rem; color:var(--gold); opacity:0.4; font-family:'Playfair Display',serif; line-height:1; margin-bottom:1rem;">&ldquo;</div>
@@ -2081,6 +2097,22 @@ footer {
   <div class="footer-copy">© 2026 Ministry AI Works · Houston, TX · Founded by Pastor Mike Ennis</div>
 </footer>
 
+<script>
+// Mobile menu
+(function () {
+  var nav = document.querySelector('nav');
+  var btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
 <script>
 // Sample toggle — event delegation approach
 document.addEventListener('DOMContentLoaded', function() {
